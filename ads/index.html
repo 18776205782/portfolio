@@ -1,0 +1,349 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';worker-src blob:; script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>广告复核台 · Ad Diagnosis 1.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#123540;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--accent:#007667;--line:#dce5e7}main,header>div{max-width:1190px;width:94%;margin:auto}header{background:#0e2935;color:white}header>div,.row,.line,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header>div{min-height:60px;font-size:18px}header button{background:none;color:white;border-color:#49626b}header small{margin-left:auto;color:#89dfc7}.line{justify-content:space-between}button,select,input{font:inherit;border:1px solid #cbd9db;border-radius:8px;color:inherit;background:white;padding:7px 12px;max-width:100%}button,summary,select{cursor:pointer}button:hover,.active{background:#e6f6f2;border-color:#69aa9e;color:#056358}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover{background:#005448}button:disabled{opacity:.5;cursor:default}h1,h2,h3,p{margin:0}h1{font-size:26px}h2{font-size:18px}h3{font-size:15px}small,.muted,summary,label{color:#536e79;font-size:13px}section,dialog{padding:18px;background:white;border:1px solid var(--line);border-radius:14px;margin:14px 0;min-width:0}dialog{margin:auto;width:min(94vw,840px);max-height:91vh;color:inherit;padding:24px;overflow:auto}dialog::backdrop{background:#08243180}dialog p,dialog .line,dialog .scroll,dialog h3{margin:12px 0}dialog p{overflow-wrap:anywhere}.hero{margin:21px 0 12px}#source{overflow-wrap:anywhere}.params{display:flex;gap:17px;align-items:center;flex-wrap:wrap;padding:13px 16px}#drop{flex:1;min-width:min(100%,300px);border:1px dashed #88bcb3;border-radius:10px;background:#f5fbfa;padding:12px;text-align:center}#drop.over{background:#ccf2e6}label input:not([type=checkbox]){display:block;width:105px;color:#102c39;font-size:16px;font-weight:600}#kpis,.charts,.two,.maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.charts,.two{grid-template-columns:repeat(2,minmax(0,1fr))}#kpis section{margin:0;padding:14px 18px}#kpis b{display:block;font-size:clamp(17px,2vw,25px);overflow-wrap:anywhere}#kpis section:last-child{border-left:4px solid #dc6934}.graph{display:flex;align-items:center;gap:5%;margin-top:10px}.charts section{margin-bottom:0}.ring{position:relative;width:31%;max-width:147px;min-width:90px}.ring svg{display:block;width:100%;transform:rotate(-90deg)}circle[data-t]{cursor:pointer;transition:opacity .2s}circle[data-t]:hover{opacity:.7}.center{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;pointer-events:none}.center b{font-size:clamp(15px,1.6vw,21px)}.center small{font-size:11px}.legend{flex:1;min-width:0}.legend button{display:grid;grid-template-columns:auto 1fr auto;gap:9px;width:100%;border:0;align-items:center;text-align:right;padding:8px;font-size:13px}.legend strong{min-width:56px}.legend span{overflow-wrap:anywhere}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}nav{margin:14px 0}nav input{margin-left:auto;width:175px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{border-bottom:1px solid #e6ecee;padding:12px 10px}th{font-weight:500;background:#f3f7f8;color:#48636d}td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}td:first-child{font-weight:600;max-width:195px;white-space:normal;overflow-wrap:anywhere}td:last-child{font-size:13px}tr:hover{background:#f6faf9}td i{display:inline-block;width:53px;background:#f0ece8;border-radius:4px;margin-right:7px}em{display:block;background:#df7136;border-radius:4px;height:7px}#foot{margin-top:14px}footer{padding-bottom:24px}[data-tip]{cursor:help}th[data-tip],label span[data-tip],small[data-tip]{text-decoration:underline dotted #81a2ab;text-underline-offset:4px}#tip{white-space:pre-line;overflow-wrap:anywhere;position:fixed;pointer-events:none;z-index:15;background:#0f303b;color:white;border-radius:10px;box-shadow:0 6px 18px #14303b29;padding:13px 16px;max-width:min(340px,93vw);font-size:13px;line-height:1.8}#notice,.bad{color:#9d3a18}.bad{background:#fff0e8}.good{color:#007667;background:#e4f7ef}.good,.bad,.hint{padding:10px;border-radius:7px}.hint{background:#f2f6f7}.maps label{display:grid;gap:5px}.maps select{width:100%}dialog td,dialog th{padding:7px 6px;font-size:13px}dialog td{max-width:235px;overflow:hidden;text-overflow:ellipsis}#defs td{white-space:normal;min-width:90px;text-align:left}#defs td:last-child{min-width:210px}progress{width:100%;accent-color:#007667}#busy{color:var(--accent)}#status{margin-top:10px} [hidden]{display:none!important}
+@media(max-width:950px){.charts{grid-template-columns:1fr}#kpis,.maps{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.charts section+section{margin-top:0}}@media(max-width:550px){section,dialog{padding:12px}header small{display:none}header>div{justify-content:space-between}.graph{gap:5px}.legend button{gap:4px;padding:8px 1px;font-size:12px}.legend strong{min-width:49px}button{padding:7px 8px}.params{gap:9px}nav input{margin:0;width:100%}#kpis section{padding:12px}.ring{min-width:79px}#kpis,.charts,nav{gap:7px}.center small{font-size:10px}}
+body:has(dialog[open]){overflow:hidden}html{scrollbar-gutter:stable}
+#tools{position:sticky;top:0;z-index:4;background:white;padding-top:10px;margin-top:-10px;box-shadow:0 2px 3px #1338380a}
+#tools nav{margin:10px 0;padding-bottom:1px}
+#heading{overflow:hidden}#records{overflow:auto}
+#heading table,#records table{table-layout:fixed;min-width:1070px}
+#body td{white-space:normal;overflow-wrap:anywhere;padding:10px 7px}#body td:nth-child(8),#head th:nth-child(8){text-align:left}#body td:last-child,#head th:last-child{text-align:center}#body tr:hover,#body tr:focus-within{background:#eaf7f4}
+#head th{padding:10px 7px}#head button,.plain{background:transparent;color:#006d60;border:none;padding:2px 3px;font-size:13px}#head button{border:1px solid #aec5c7;border-radius:50%;height:16px;width:16px;padding:0;margin-left:4px;font:11px/14px Arial}
+#head button:hover,.plain:hover{background:#cceee6}#body td i:not(.dot){width:38px}#body button{padding:4px 7px;font-size:13px;color:#006955}
+#detail{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(445px,98vw);border-radius:14px 0 0 14px;padding:0;border:0}
+#detail>div:first-child{padding:19px 22px;margin:0;position:sticky;top:0;background:#fff;border-bottom:1px solid #dee7ea}
+#detail h2{max-width:75%;overflow-wrap:anywhere}#info{padding:6px 22px 24px}#info h3{margin:22px 0 8px}
+.fact{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;display:grid;grid-template-columns:90px 1fr;gap:10px}.fact b{font-weight:550}
+#gloss{width:min(865px,95vw);padding:20px 24px}#gloss .line{margin-top:0}#origin{margin:4px 0 16px}
+.catalog{display:grid;grid-template-columns:205px 1fr;gap:24px}#items{height:min(54vh,450px);overflow:auto;padding-right:8px}#items small{display:block;color:#637b83;font-weight:600;margin:12px 0 4px}#items button{display:block;width:100%;text-align:left;border:0;padding:6px 10px}#find{width:100%}#entry{border-left:1px solid var(--line);padding-left:22px;min-width:0}#entry h2{font-size:23px}#entry .good{padding:16px;font-weight:600;overflow-wrap:anywhere}#introFoot{border-top:1px solid var(--line);padding-top:14px}#introFoot label{font-size:14px}#status{overflow-wrap:anywhere}#continue{max-width:100%}
+@media(max-width:760px){#tools .line{gap:5px}#tabs{flex-wrap:nowrap;overflow:auto}#tabs>*{flex:none;white-space:nowrap}#tabs input{width:135px}#tools h2{font-size:15px}#tools button{font-size:13px}#gloss{padding:14px}.catalog{grid-template-columns:1fr;gap:12px}#items{display:flex;overflow:auto;height:auto;padding:8px 0}#items button{white-space:nowrap;width:auto}#items small{display:none}#entry{border:0;padding:0}#gloss #origin{margin-bottom:6px}#head th:first-child,#body td:first-child{position:sticky;left:0;background:#f3f8f8}#gloss .fact{padding:7px 0}}
+@media(max-height:410px){#tools{position:static}}
+.catalog>div{min-width:0}#items{max-width:100%}#gloss{box-sizing:border-box}#items button{flex-shrink:0}#head span[data-tip]{text-decoration:underline dotted #8ca9ad;text-underline-offset:4px}
+</style>
+<header><div><svg width="26" height="28" viewBox="0 0 30 30" fill="#58d9b9"><rect y="17" width="7" height="12" rx="2"/><rect x="11" y="9" width="7" height="20" rx="2"/><rect x="22" width="7" height="29" rx="2"/></svg><b>Ad Diagnosis</b><small>● 离线运行　1.5</small><button id=dict>指标字典</button></div></header>
+<main><div class="line hero"><div><h1>广告复核台</h1><p id=source class=muted>正在载入示例</p></div><div class=row><button id=demo>恢复演示</button><button id=example>查看导入示例</button><button id=template>下载模板</button></div></div>
+<section class=params><div id=drop><button class=primary id=pick>＋ 导入数据</button>　或将文件拖到这里<br><small>UTF-8 CSV ≤ 200 MB　·　XLSX 首张表 ≤ 40 MB</small><input type=file hidden id=file accept=".csv,.xlsx"></div><label><span id=ct>目标 CPA</span><input id=cpa type=number value=50 step=any min=0></label><label><span id=rt>目标 ROAS</span><input id=roas type=number value=2 step=any min=0></label><div><small id=gt>最低花费门槛</small><h2 id=gate>100.00</h2></div><button id=reset>重置参数</button></section>
+<p id=notice role=alert></p><p id=busy role=status></p>
+<div id=panel hidden><div id=kpis></div><div id=charts class=charts></div>
+<section><div id=tools><div class=line><h2>活动清单 <small id=num></small></h2><div class=row><button id=localDict>指标字典</button><button class=primary id=out>导出筛选结果</button></div></div><nav id=tabs></nav><div id=heading><table><colgroup><col style="width:12%"><col style="width:10%"><col style="width:9%"><col style="width:10%"><col style="width:8%"><col style="width:9%"><col style="width:15%"><col style="width:18%"><col style="width:9%"></colgroup><thead><tr id=head></tr></thead></table></div></div><div id=records><table aria-label="活动清单"><colgroup><col style="width:12%"><col style="width:10%"><col style="width:9%"><col style="width:10%"><col style="width:8%"><col style="width:9%"><col style="width:15%"><col style="width:18%"><col style="width:9%"></colgroup><tbody id=body></tbody></table></div><div id=foot class=line><small id=count></small><div class=row><button id=prev>上一页</button><input id=jump aria-label=页码 type=number min=1 style="width:85px"><button id=next>下一页</button></div></div></section></div>
+<footer class=muted>点击图表可筛选清单，点击表头问号查看口径，点击「查看详情」查看计算过程。金额沿用原表币种，排序分不代表亏损。文件仅在本机处理。</footer></main>
+<dialog id=help><div class=line><h2 id=guideTitle>导入示例</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p class=hint id=guideSub></p><p>首行是表头。列名可以不同，导入时可手动指定对应关系。编号建议使用文本格式。</p>
+<div class=two><div><h3 class=good>✓ 可直接导入</h3><table><tr><th>广告编号</th><th>花费</th><th>转化</th><th>收入</th></tr><tr><td>A01</td><td>1,200</td><td>20</td><td>3000</td></tr><tr><td>B02</td><td>850</td><td>10</td><td>0</td></tr></table></div>
+<div><h3 class=bad>× 需要修改</h3><table><tr><th>广告编号</th><th>花费</th><th>转化</th><th>收入</th></tr><tr><td class=bad>空白</td><td>1200</td><td>20</td><td>3000</td></tr><tr><td>B02</td><td class=bad>约850</td><td>10</td><td class=bad>空白</td></tr></table></div></div>
+<p>空收入和 0 含义不同。请核对后补值。数字可带千分位，CSV 中含逗号的数值需加双引号。货币符号不会触发换算。Excel 公式请先粘贴为值。</p><h3>同一广告有多天数据？</h3><p>选择按编号汇总，先确认各行来自不重叠的明细。完全重复的导出行也会相加，工具不会自动去重。跨账户同名编号请先拆分文件。</p><button id=sampleTemplate>下载标准模板</button> <button id=multi>下载多日示例</button><div class=line id=introFoot><label><input type=checkbox id=skip> 不再自动展示（可在「查看导入示例」恢复）</label><button class=primary id=continue>选择文件</button></div></dialog>
+<dialog id=gloss><div class=line><h2>指标字典</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p id=origin class=muted></p><div class=catalog><div><input id=find placeholder="搜索指标或字段" aria-label="搜索指标"><div id=items></div></div><div id=entry></div></div></dialog>
+<dialog id=detail><div class=line><h2 id=adTitle></h2><button onclick="this.closest('dialog').close()">关闭</button></div><div id=info></div></dialog>
+<dialog id=imp><div class=line><h2 id=title>导入数据</h2><div class=row><button id=inside>查看格式示例</button><button id=cancel>取消导入</button></div></div><p id=filename></p><progress id=prog></progress>
+<div id=config hidden><h3>① 对照原表 · 前五条</h3><div class=scroll id=sample></div><h3>② 指定字段</h3><div class=maps id=maps></div>
+<p><label><input id=remember type=checkbox> 本机记住相同表头的映射（只保存列名和选择）</label>　<button id=forget>清除偏好</button></p>
+<h3>③ 确认记录粒度</h3><select id=agg><option value=no>每个编号一行，遇到重复先报错</option><option value=yes>按广告编号汇总多行明细</option></select>
+<p class=muted>自动去除首尾空格、千分位和金额符号。请确认收入字段含义及币种一致，不进行汇率换算。</p><button class=primary id=check>检查文件</button></div>
+<div id=status role=status></div><div id=report></div></dialog><div id=tip hidden></div>
+<script type=text/plain id=worker>(()=>{var Te=Object.create;var $t=Object.defineProperty;var Ne=Object.getOwnPropertyDescriptor;var Se=Object.getOwnPropertyNames;var be=Object.getPrototypeOf,Re=Object.prototype.hasOwnProperty;var nt=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(s){throw t=0,s}};var we=(e,t,s,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let a of Se(t))!Re.call(e,a)&&a!==s&&$t(e,a,{get:()=>t[a],enumerable:!(i=Ne(t,a))||i.enumerable});return e};var ve=(e,t,s)=>(s=e!=null?Te(be(e)):{},we(t||!e||!e.__esModule?$t(s,"default",{value:e,enumerable:!0}):s,e));var Vt=nt(f=>{"use strict";Object.defineProperty(f,"__esModule",{value:!0});f.CHAR=`	
+\r -\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}`;f.S=` 	\r
+`;f.NAME_START_CHAR=":A-Z_a-z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";f.NAME_CHAR="-"+f.NAME_START_CHAR+".0-9\xB7\u0300-\u036F\u203F-\u2040";f.CHAR_RE=new RegExp("^["+f.CHAR+"]$","u");f.S_RE=new RegExp("^["+f.S+"]+$","u");f.NAME_START_CHAR_RE=new RegExp("^["+f.NAME_START_CHAR+"]$","u");f.NAME_CHAR_RE=new RegExp("^["+f.NAME_CHAR+"]$","u");f.NAME_RE=new RegExp("^["+f.NAME_START_CHAR+"]["+f.NAME_CHAR+"]*$","u");f.NMTOKEN_RE=new RegExp("^["+f.NAME_CHAR+"]+$","u");var xt=9,mt=10,pt=13,gt=32;f.S_LIST=[gt,mt,pt,xt];function Me(e){return e>=gt&&e<=55295||e===mt||e===pt||e===xt||e>=57344&&e<=65533||e>=65536&&e<=1114111}f.isChar=Me;function ke(e){return e===gt||e===mt||e===pt||e===xt}f.isS=ke;function Xt(e){return e>=65&&e<=90||e>=97&&e<=122||e===58||e===95||e===8204||e===8205||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}f.isNameStartChar=Xt;function Le(e){return Xt(e)||e>=48&&e<=57||e===45||e===46||e===183||e>=768&&e<=879||e>=8255&&e<=8256}f.isNameChar=Le});var jt=nt(l=>{"use strict";Object.defineProperty(l,"__esModule",{value:!0});l.CHAR="-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}";l.RESTRICTED_CHAR="-\b\v\f-\x7F-\x84\x86-\x9F";l.S=` 	\r
+`;l.NAME_START_CHAR=":A-Z_a-z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";l.NAME_CHAR="-"+l.NAME_START_CHAR+".0-9\xB7\u0300-\u036F\u203F-\u2040";l.CHAR_RE=new RegExp("^["+l.CHAR+"]$","u");l.RESTRICTED_CHAR_RE=new RegExp("^["+l.RESTRICTED_CHAR+"]$","u");l.S_RE=new RegExp("^["+l.S+"]+$","u");l.NAME_START_CHAR_RE=new RegExp("^["+l.NAME_START_CHAR+"]$","u");l.NAME_CHAR_RE=new RegExp("^["+l.NAME_CHAR+"]$","u");l.NAME_RE=new RegExp("^["+l.NAME_START_CHAR+"]["+l.NAME_CHAR+"]*$","u");l.NMTOKEN_RE=new RegExp("^["+l.NAME_CHAR+"]+$","u");var qt=9,Wt=10,Ut=13,Qt=32;l.S_LIST=[Qt,Wt,Ut,qt];function Ie(e){return e>=1&&e<=55295||e>=57344&&e<=65533||e>=65536&&e<=1114111}l.isChar=Ie;function Pe(e){return e>=1&&e<=8||e===11||e===12||e>=14&&e<=31||e>=127&&e<=132||e>=134&&e<=159}l.isRestrictedChar=Pe;function ye(e){return e===9||e===10||e===13||e>31&&e<127||e===133||e>159&&e<=55295||e>=57344&&e<=65533||e>=65536&&e<=1114111}l.isCharAndNotRestricted=ye;function Oe(e){return e===Qt||e===Wt||e===Ut||e===qt}l.isS=Oe;function Gt(e){return e>=65&&e<=90||e>=97&&e<=122||e===58||e===95||e===8204||e===8205||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}l.isNameStartChar=Gt;function He(e){return Gt(e)||e>=48&&e<=57||e===45||e===46||e===183||e>=768&&e<=879||e>=8255&&e<=8256}l.isNameChar=He});var zt=nt(N=>{"use strict";Object.defineProperty(N,"__esModule",{value:!0});N.NC_NAME_START_CHAR="A-Z_a-z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";N.NC_NAME_CHAR="-"+N.NC_NAME_START_CHAR+".0-9\xB7\u0300-\u036F\u203F-\u2040";N.NC_NAME_START_CHAR_RE=new RegExp("^["+N.NC_NAME_START_CHAR+"]$","u");N.NC_NAME_CHAR_RE=new RegExp("^["+N.NC_NAME_CHAR+"]$","u");N.NC_NAME_RE=new RegExp("^["+N.NC_NAME_START_CHAR+"]["+N.NC_NAME_CHAR+"]*$","u");function Kt(e){return e>=65&&e<=90||e===95||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}N.isNCNameStartChar=Kt;function Be(e){return Kt(e)||e===45||e===46||e>=48&&e<=57||e===183||e>=768&&e<=879||e>=8255&&e<=8256}N.isNCNameChar=Be});var pe=nt(Q=>{"use strict";Object.defineProperty(Q,"__esModule",{value:!0});Q.SaxesParser=Q.EVENTS=void 0;var G=Vt(),$e=jt(),Mt=zt(),S=G.isS,Xe=G.isChar,Z=G.isNameStartChar,Zt=G.isNameChar,ue=G.S_LIST,Ve=G.NAME_RE,qe=$e.isChar,We=Mt.isNCNameStartChar,Ue=Mt.isNCNameChar,Qe=Mt.NC_NAME_RE,ut="http://www.w3.org/XML/1998/namespace",U="http://www.w3.org/2000/xmlns/",Ge={__proto__:null,xml:ut,xmlns:U},je={__proto__:null,amp:"&",gt:">",lt:"<",quot:'"',apos:"'"},d=-1,M=-2,Yt=0,Ke=1,Ct=2,ze=3,V=4,Ze=5,Ye=6,Je=7,_t=8,ts=9,es=10,ss=11,is=12,T=13,rt=14,Ft=15,as=16,Et=17,ns=18,rs=19,At=20,os=21,hs=22,ls=23,Jt=24,Dt=25,ot=26,te=27,cs=28,us=29,ee=30,fs=31,ds=32,H=33,xs=34,Tt=35,Y=36,Nt=37,ms=38,se=39,ie=40,ps=41,ae=42,gs=43,Cs=44,St=9,R=10,bt=13,ne=32,re=33,fe=34,J=38,de=39,ht=45,lt=47,_s=59,O=60,q=61,m=62,C=63,xe=91,W=93,oe=133,he=8232,ct=e=>e===fe||e===de,me=[fe,de],Fs=[...me,xe,m],Es=[...me,O,W],As=[q,C,...ue],Ds=[...ue,m,J,O];function wt(e,t,s){switch(t){case"xml":s!==ut&&e.fail(`xml prefix must be bound to ${ut}.`);break;case"xmlns":s!==U&&e.fail(`xmlns prefix must be bound to ${U}.`);break;default:}switch(s){case U:e.fail(t===""?`the default namespace may not be set to ${s}.`:`may not assign a prefix (even "xmlns") to the URI ${U}.`);break;case ut:switch(t){case"xml":break;case"":e.fail(`the default namespace may not be set to ${s}.`);break;default:e.fail("may not assign the xml namespace to another prefix.")}break;default:}}function Ts(e,t){for(let s of Object.keys(t))wt(e,s,t[s])}var Ns=e=>Qe.test(e),Ss=e=>Ve.test(e),B=0,le=1,Rt=2;Q.EVENTS=["xmldecl","text","processinginstruction","doctype","comment","opentagstart","attribute","opentag","closetag","cdata","error","end","ready"];var ce={xmldecl:"xmldeclHandler",text:"textHandler",processinginstruction:"piHandler",doctype:"doctypeHandler",comment:"commentHandler",opentagstart:"openTagStartHandler",attribute:"attributeHandler",opentag:"openTagHandler",closetag:"closeTagHandler",cdata:"cdataHandler",error:"errorHandler",end:"endHandler",ready:"readyHandler"},vt=class{constructor(t){this.opt=t??{},this.fragmentOpt=!!this.opt.fragment;let s=this.xmlnsOpt=!!this.opt.xmlns;if(this.trackPosition=this.opt.position!==!1,this.fileName=this.opt.fileName,s){this.nameStartCheck=We,this.nameCheck=Ue,this.isName=Ns,this.processAttribs=this.processAttribsNS,this.pushAttrib=this.pushAttribNS,this.ns=Object.assign({__proto__:null},Ge);let i=this.opt.additionalNamespaces;i!=null&&(Ts(this,i),Object.assign(this.ns,i))}else this.nameStartCheck=Z,this.nameCheck=Zt,this.isName=Ss,this.processAttribs=this.processAttribsPlain,this.pushAttrib=this.pushAttribPlain;this.stateTable=[this.sBegin,this.sBeginWhitespace,this.sDoctype,this.sDoctypeQuote,this.sDTD,this.sDTDQuoted,this.sDTDOpenWaka,this.sDTDOpenWakaBang,this.sDTDComment,this.sDTDCommentEnding,this.sDTDCommentEnded,this.sDTDPI,this.sDTDPIEnding,this.sText,this.sEntity,this.sOpenWaka,this.sOpenWakaBang,this.sComment,this.sCommentEnding,this.sCommentEnded,this.sCData,this.sCDataEnding,this.sCDataEnding2,this.sPIFirstChar,this.sPIRest,this.sPIBody,this.sPIEnding,this.sXMLDeclNameStart,this.sXMLDeclName,this.sXMLDeclEq,this.sXMLDeclValueStart,this.sXMLDeclValue,this.sXMLDeclSeparator,this.sXMLDeclEnding,this.sOpenTag,this.sOpenTagSlash,this.sAttrib,this.sAttribName,this.sAttribNameSawWhite,this.sAttribValue,this.sAttribValueQuoted,this.sAttribValueClosed,this.sAttribValueUnquoted,this.sCloseTag,this.sCloseTagSawWhite],this._init()}get closed(){return this._closed}_init(){var t;this.openWakaBang="",this.text="",this.name="",this.piTarget="",this.entity="",this.q=null,this.tags=[],this.tag=null,this.topNS=null,this.chunk="",this.chunkPosition=0,this.i=0,this.prevI=0,this.carriedFromPrevious=void 0,this.forbiddenState=B,this.attribList=[];let{fragmentOpt:s}=this;this.state=s?T:Yt,this.reportedTextBeforeRoot=this.reportedTextAfterRoot=this.closedRoot=this.sawRoot=s,this.xmlDeclPossible=!s,this.xmlDeclExpects=["version"],this.entityReturnState=void 0;let{defaultXMLVersion:i}=this.opt;if(i===void 0){if(this.opt.forceXMLVersion===!0)throw new Error("forceXMLVersion set but defaultXMLVersion is not set");i="1.0"}this.setXMLVersion(i),this.positionAtNewLine=0,this.doctype=!1,this._closed=!1,this.xmlDecl={version:void 0,encoding:void 0,standalone:void 0},this.line=1,this.column=0,this.ENTITIES=Object.create(je),(t=this.readyHandler)===null||t===void 0||t.call(this)}get position(){return this.chunkPosition+this.i}get columnIndex(){return this.position-this.positionAtNewLine}on(t,s){this[ce[t]]=s}off(t){this[ce[t]]=void 0}makeError(t){var s;let i=(s=this.fileName)!==null&&s!==void 0?s:"";return this.trackPosition&&(i.length>0&&(i+=":"),i+=`${this.line}:${this.column}`),i.length>0&&(i+=": "),new Error(i+t)}fail(t){let s=this.makeError(t),i=this.errorHandler;if(i===void 0)throw s;return i(s),this}write(t){if(this.closed)return this.fail("cannot write after close; assign an onready handler.");let s=!1;t===null?(s=!0,t=""):typeof t=="object"&&(t=t.toString()),this.carriedFromPrevious!==void 0&&(t=`${this.carriedFromPrevious}${t}`,this.carriedFromPrevious=void 0);let i=t.length,a=t.charCodeAt(i-1);!s&&(a===bt||a>=55296&&a<=56319)&&(this.carriedFromPrevious=t[i-1],i--,t=t.slice(0,i));let{stateTable:n}=this;for(this.chunk=t,this.i=0;this.i<i;)n[this.state].call(this);return this.chunkPosition+=i,s?this.end():this}close(){return this.write(null)}getCode10(){let{chunk:t,i:s}=this;if(this.prevI=s,this.i=s+1,s>=t.length)return d;let i=t.charCodeAt(s);if(this.column++,i<55296){if(i>=ne||i===St)return i;switch(i){case R:return this.line++,this.column=0,this.positionAtNewLine=this.position,R;case bt:return t.charCodeAt(s+1)===R&&(this.i=s+2),this.line++,this.column=0,this.positionAtNewLine=this.position,M;default:return this.fail("disallowed character."),i}}if(i>56319)return i>=57344&&i<=65533||this.fail("disallowed character."),i;let a=65536+(i-55296)*1024+(t.charCodeAt(s+1)-56320);return this.i=s+2,a>1114111&&this.fail("disallowed character."),a}getCode11(){let{chunk:t,i:s}=this;if(this.prevI=s,this.i=s+1,s>=t.length)return d;let i=t.charCodeAt(s);if(this.column++,i<55296){if(i>31&&i<127||i>159&&i!==he||i===St)return i;switch(i){case R:return this.line++,this.column=0,this.positionAtNewLine=this.position,R;case bt:{let n=t.charCodeAt(s+1);(n===R||n===oe)&&(this.i=s+2)}case oe:case he:return this.line++,this.column=0,this.positionAtNewLine=this.position,M;default:return this.fail("disallowed character."),i}}if(i>56319)return i>=57344&&i<=65533||this.fail("disallowed character."),i;let a=65536+(i-55296)*1024+(t.charCodeAt(s+1)-56320);return this.i=s+2,a>1114111&&this.fail("disallowed character."),a}getCodeNorm(){let t=this.getCode();return t===M?R:t}unget(){this.i=this.prevI,this.column--}captureTo(t){let{i:s}=this,{chunk:i}=this;for(;;){let a=this.getCode(),n=a===M,r=n?R:a;if(r===d||t.includes(r))return this.text+=i.slice(s,this.prevI),r;n&&(this.text+=`${i.slice(s,this.prevI)}
+`,s=this.i)}}captureToChar(t){let{i:s}=this,{chunk:i}=this;for(;;){let a=this.getCode();switch(a){case M:this.text+=`${i.slice(s,this.prevI)}
+`,s=this.i,a=R;break;case d:return this.text+=i.slice(s),!1;default:}if(a===t)return this.text+=i.slice(s,this.prevI),!0}}captureNameChars(){let{chunk:t,i:s}=this;for(;;){let i=this.getCode();if(i===d)return this.name+=t.slice(s),d;if(!Zt(i))return this.name+=t.slice(s,this.prevI),i===M?R:i}}skipSpaces(){for(;;){let t=this.getCodeNorm();if(t===d||!S(t))return t}}setXMLVersion(t){this.currentXMLVersion=t,t==="1.0"?(this.isChar=Xe,this.getCode=this.getCode10):(this.isChar=qe,this.getCode=this.getCode11)}sBegin(){this.chunk.charCodeAt(0)===65279&&(this.i++,this.column++),this.state=Ke}sBeginWhitespace(){let t=this.i,s=this.skipSpaces();switch(this.prevI!==t&&(this.xmlDeclPossible=!1),s){case O:if(this.state=Ft,this.text.length!==0)throw new Error("no-empty text at start");break;case d:break;default:this.unget(),this.state=T,this.xmlDeclPossible=!1}}sDoctype(){var t;let s=this.captureTo(Fs);switch(s){case m:{(t=this.doctypeHandler)===null||t===void 0||t.call(this,this.text),this.text="",this.state=T,this.doctype=!0;break}case d:break;default:this.text+=String.fromCodePoint(s),s===xe?this.state=V:ct(s)&&(this.state=ze,this.q=s)}}sDoctypeQuote(){let t=this.q;this.captureToChar(t)&&(this.text+=String.fromCodePoint(t),this.q=null,this.state=Ct)}sDTD(){let t=this.captureTo(Es);t!==d&&(this.text+=String.fromCodePoint(t),t===W?this.state=Ct:t===O?this.state=Ye:ct(t)&&(this.state=Ze,this.q=t))}sDTDQuoted(){let t=this.q;this.captureToChar(t)&&(this.text+=String.fromCodePoint(t),this.state=V,this.q=null)}sDTDOpenWaka(){let t=this.getCodeNorm();switch(this.text+=String.fromCodePoint(t),t){case re:this.state=Je,this.openWakaBang="";break;case C:this.state=ss;break;default:this.state=V}}sDTDOpenWakaBang(){let t=String.fromCodePoint(this.getCodeNorm()),s=this.openWakaBang+=t;this.text+=t,s!=="-"&&(this.state=s==="--"?_t:V,this.openWakaBang="")}sDTDComment(){this.captureToChar(ht)&&(this.text+="-",this.state=ts)}sDTDCommentEnding(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),this.state=t===ht?es:_t}sDTDCommentEnded(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),t===m?this.state=V:(this.fail("malformed comment."),this.state=_t)}sDTDPI(){this.captureToChar(C)&&(this.text+="?",this.state=is)}sDTDPIEnding(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),t===m&&(this.state=V)}sText(){this.tags.length!==0?this.handleTextInRoot():this.handleTextOutsideRoot()}sEntity(){let{i:t}=this,{chunk:s}=this;t:for(;;)switch(this.getCode()){case M:this.entity+=`${s.slice(t,this.prevI)}
+`,t=this.i;break;case _s:{let{entityReturnState:i}=this,a=this.entity+s.slice(t,this.prevI);this.state=i;let n;a===""?(this.fail("empty entity name."),n="&;"):(n=this.parseEntity(a),this.entity=""),(i!==T||this.textHandler!==void 0)&&(this.text+=n);break t}case d:this.entity+=s.slice(t);break t;default:}}sOpenWaka(){let t=this.getCode();if(Z(t))this.state=xs,this.unget(),this.xmlDeclPossible=!1;else switch(t){case lt:this.state=gs,this.xmlDeclPossible=!1;break;case re:this.state=as,this.openWakaBang="",this.xmlDeclPossible=!1;break;case C:this.state=ls;break;default:this.fail("disallowed character in tag name"),this.state=T,this.xmlDeclPossible=!1}}sOpenWakaBang(){switch(this.openWakaBang+=String.fromCodePoint(this.getCodeNorm()),this.openWakaBang){case"[CDATA[":!this.sawRoot&&!this.reportedTextBeforeRoot&&(this.fail("text data outside of root node."),this.reportedTextBeforeRoot=!0),this.closedRoot&&!this.reportedTextAfterRoot&&(this.fail("text data outside of root node."),this.reportedTextAfterRoot=!0),this.state=At,this.openWakaBang="";break;case"--":this.state=Et,this.openWakaBang="";break;case"DOCTYPE":this.state=Ct,(this.doctype||this.sawRoot)&&this.fail("inappropriately located doctype declaration."),this.openWakaBang="";break;default:this.openWakaBang.length>=7&&this.fail("incorrect syntax.")}}sComment(){this.captureToChar(ht)&&(this.state=ns)}sCommentEnding(){var t;let s=this.getCodeNorm();s===ht?(this.state=rs,(t=this.commentHandler)===null||t===void 0||t.call(this,this.text),this.text=""):(this.text+=`-${String.fromCodePoint(s)}`,this.state=Et)}sCommentEnded(){let t=this.getCodeNorm();t!==m?(this.fail("malformed comment."),this.text+=`--${String.fromCodePoint(t)}`,this.state=Et):this.state=T}sCData(){this.captureToChar(W)&&(this.state=os)}sCDataEnding(){let t=this.getCodeNorm();t===W?this.state=hs:(this.text+=`]${String.fromCodePoint(t)}`,this.state=At)}sCDataEnding2(){var t;let s=this.getCodeNorm();switch(s){case m:{(t=this.cdataHandler)===null||t===void 0||t.call(this,this.text),this.text="",this.state=T;break}case W:this.text+="]";break;default:this.text+=`]]${String.fromCodePoint(s)}`,this.state=At}}sPIFirstChar(){let t=this.getCodeNorm();this.nameStartCheck(t)?(this.piTarget+=String.fromCodePoint(t),this.state=Jt):t===C||S(t)?(this.fail("processing instruction without a target."),this.state=t===C?ot:Dt):(this.fail("disallowed character in processing instruction name."),this.piTarget+=String.fromCodePoint(t),this.state=Jt)}sPIRest(){let{chunk:t,i:s}=this;for(;;){let i=this.getCodeNorm();if(i===d){this.piTarget+=t.slice(s);return}if(!this.nameCheck(i)){this.piTarget+=t.slice(s,this.prevI);let a=i===C;a||S(i)?this.piTarget==="xml"?(this.xmlDeclPossible||this.fail("an XML declaration must be at the start of the document."),this.state=a?H:te):this.state=a?ot:Dt:(this.fail("disallowed character in processing instruction name."),this.piTarget+=String.fromCodePoint(i));break}}}sPIBody(){if(this.text.length===0){let t=this.getCodeNorm();t===C?this.state=ot:S(t)||(this.text=String.fromCodePoint(t))}else this.captureToChar(C)&&(this.state=ot)}sPIEnding(){var t;let s=this.getCodeNorm();if(s===m){let{piTarget:i}=this;i.toLowerCase()==="xml"&&this.fail("the XML declaration must appear at the start of the document."),(t=this.piHandler)===null||t===void 0||t.call(this,{target:i,body:this.text}),this.piTarget=this.text="",this.state=T}else s===C?this.text+="?":(this.text+=`?${String.fromCodePoint(s)}`,this.state=Dt);this.xmlDeclPossible=!1}sXMLDeclNameStart(){let t=this.skipSpaces();if(t===C){this.state=H;return}t!==d&&(this.state=cs,this.name=String.fromCodePoint(t))}sXMLDeclName(){let t=this.captureTo(As);if(t===C){this.state=H,this.name+=this.text,this.text="",this.fail("XML declaration is incomplete.");return}if(S(t)||t===q){if(this.name+=this.text,this.text="",!this.xmlDeclExpects.includes(this.name))switch(this.name.length){case 0:this.fail("did not expect any more name/value pairs.");break;case 1:this.fail(`expected the name ${this.xmlDeclExpects[0]}.`);break;default:this.fail(`expected one of ${this.xmlDeclExpects.join(", ")}`)}this.state=t===q?ee:us}}sXMLDeclEq(){let t=this.getCodeNorm();if(t===C){this.state=H,this.fail("XML declaration is incomplete.");return}S(t)||(t!==q&&this.fail("value required."),this.state=ee)}sXMLDeclValueStart(){let t=this.getCodeNorm();if(t===C){this.state=H,this.fail("XML declaration is incomplete.");return}S(t)||(ct(t)?this.q=t:(this.fail("value must be quoted."),this.q=ne),this.state=fs)}sXMLDeclValue(){let t=this.captureTo([this.q,C]);if(t===C){this.state=H,this.text="",this.fail("XML declaration is incomplete.");return}if(t===d)return;let s=this.text;switch(this.text="",this.name){case"version":{this.xmlDeclExpects=["encoding","standalone"];let i=s;this.xmlDecl.version=i,/^1\.[0-9]+$/.test(i)?this.opt.forceXMLVersion||this.setXMLVersion(i):this.fail("version number must match /^1\\.[0-9]+$/.");break}case"encoding":/^[A-Za-z][A-Za-z0-9._-]*$/.test(s)||this.fail("encoding value must match /^[A-Za-z0-9][A-Za-z0-9._-]*$/."),this.xmlDeclExpects=["standalone"],this.xmlDecl.encoding=s;break;case"standalone":s!=="yes"&&s!=="no"&&this.fail('standalone value must match "yes" or "no".'),this.xmlDeclExpects=[],this.xmlDecl.standalone=s;break;default:}this.name="",this.state=ds}sXMLDeclSeparator(){let t=this.getCodeNorm();if(t===C){this.state=H;return}S(t)||(this.fail("whitespace required."),this.unget()),this.state=te}sXMLDeclEnding(){var t;this.getCodeNorm()===m?(this.piTarget!=="xml"?this.fail("processing instructions are not allowed before root."):this.name!=="version"&&this.xmlDeclExpects.includes("version")&&this.fail("XML declaration must contain a version."),(t=this.xmldeclHandler)===null||t===void 0||t.call(this,this.xmlDecl),this.name="",this.piTarget=this.text="",this.state=T):this.fail("The character ? is disallowed anywhere in XML declarations."),this.xmlDeclPossible=!1}sOpenTag(){var t;let s=this.captureNameChars();if(s===d)return;let i=this.tag={name:this.name,attributes:Object.create(null)};switch(this.name="",this.xmlnsOpt&&(this.topNS=i.ns=Object.create(null)),(t=this.openTagStartHandler)===null||t===void 0||t.call(this,i),this.sawRoot=!0,!this.fragmentOpt&&this.closedRoot&&this.fail("documents may contain only one root."),s){case m:this.openTag();break;case lt:this.state=Tt;break;default:S(s)||this.fail("disallowed character in tag name."),this.state=Y}}sOpenTagSlash(){this.getCode()===m?this.openSelfClosingTag():(this.fail("forward-slash in opening tag not followed by >."),this.state=Y)}sAttrib(){let t=this.skipSpaces();t!==d&&(Z(t)?(this.unget(),this.state=Nt):t===m?this.openTag():t===lt?this.state=Tt:this.fail("disallowed character in attribute name."))}sAttribName(){let t=this.captureNameChars();t===q?this.state=se:S(t)?this.state=ms:t===m?(this.fail("attribute without value."),this.pushAttrib(this.name,this.name),this.name=this.text="",this.openTag()):t!==d&&this.fail("disallowed character in attribute name.")}sAttribNameSawWhite(){let t=this.skipSpaces();switch(t){case d:return;case q:this.state=se;break;default:this.fail("attribute without value."),this.text="",this.name="",t===m?this.openTag():Z(t)?(this.unget(),this.state=Nt):(this.fail("disallowed character in attribute name."),this.state=Y)}}sAttribValue(){let t=this.getCodeNorm();ct(t)?(this.q=t,this.state=ie):S(t)||(this.fail("unquoted attribute value."),this.state=ae,this.unget())}sAttribValueQuoted(){let{q:t,chunk:s}=this,{i}=this;for(;;)switch(this.getCode()){case t:this.pushAttrib(this.name,this.text+s.slice(i,this.prevI)),this.name=this.text="",this.q=null,this.state=ps;return;case J:this.text+=s.slice(i,this.prevI),this.state=rt,this.entityReturnState=ie;return;case R:case M:case St:this.text+=`${s.slice(i,this.prevI)} `,i=this.i;break;case O:this.text+=s.slice(i,this.prevI),this.fail("disallowed character.");return;case d:this.text+=s.slice(i);return;default:}}sAttribValueClosed(){let t=this.getCodeNorm();S(t)?this.state=Y:t===m?this.openTag():t===lt?this.state=Tt:Z(t)?(this.fail("no whitespace between attributes."),this.unget(),this.state=Nt):this.fail("disallowed character in attribute name.")}sAttribValueUnquoted(){let t=this.captureTo(Ds);switch(t){case J:this.state=rt,this.entityReturnState=ae;break;case O:this.fail("disallowed character.");break;case d:break;default:this.text.includes("]]>")&&this.fail('the string "]]>" is disallowed in char data.'),this.pushAttrib(this.name,this.text),this.name=this.text="",t===m?this.openTag():this.state=Y}}sCloseTag(){let t=this.captureNameChars();t===m?this.closeTag():S(t)?this.state=Cs:t!==d&&this.fail("disallowed character in closing tag.")}sCloseTagSawWhite(){switch(this.skipSpaces()){case m:this.closeTag();break;case d:break;default:this.fail("disallowed character in closing tag.")}}handleTextInRoot(){let{i:t,forbiddenState:s}=this,{chunk:i,textHandler:a}=this;t:for(;;)switch(this.getCode()){case O:{if(this.state=Ft,a!==void 0){let{text:n}=this,r=i.slice(t,this.prevI);n.length!==0?(a(n+r),this.text=""):r.length!==0&&a(r)}s=B;break t}case J:this.state=rt,this.entityReturnState=T,a!==void 0&&(this.text+=i.slice(t,this.prevI)),s=B;break t;case W:switch(s){case B:s=le;break;case le:s=Rt;break;case Rt:break;default:throw new Error("impossible state")}break;case m:s===Rt&&this.fail('the string "]]>" is disallowed in char data.'),s=B;break;case M:a!==void 0&&(this.text+=`${i.slice(t,this.prevI)}
+`),t=this.i,s=B;break;case d:a!==void 0&&(this.text+=i.slice(t));break t;default:s=B}this.forbiddenState=s}handleTextOutsideRoot(){let{i:t}=this,{chunk:s,textHandler:i}=this,a=!1;t:for(;;){let n=this.getCode();switch(n){case O:{if(this.state=Ft,i!==void 0){let{text:r}=this,o=s.slice(t,this.prevI);r.length!==0?(i(r+o),this.text=""):o.length!==0&&i(o)}break t}case J:this.state=rt,this.entityReturnState=T,i!==void 0&&(this.text+=s.slice(t,this.prevI)),a=!0;break t;case M:i!==void 0&&(this.text+=`${s.slice(t,this.prevI)}
+`),t=this.i;break;case d:i!==void 0&&(this.text+=s.slice(t));break t;default:S(n)||(a=!0)}}a&&(!this.sawRoot&&!this.reportedTextBeforeRoot&&(this.fail("text data outside of root node."),this.reportedTextBeforeRoot=!0),this.closedRoot&&!this.reportedTextAfterRoot&&(this.fail("text data outside of root node."),this.reportedTextAfterRoot=!0))}pushAttribNS(t,s){var i;let{prefix:a,local:n}=this.qname(t),r={name:t,prefix:a,local:n,value:s};if(this.attribList.push(r),(i=this.attributeHandler)===null||i===void 0||i.call(this,r),a==="xmlns"){let o=s.trim();this.currentXMLVersion==="1.0"&&o===""&&this.fail("invalid attempt to undefine prefix in XML 1.0"),this.topNS[n]=o,wt(this,n,o)}else if(t==="xmlns"){let o=s.trim();this.topNS[""]=o,wt(this,"",o)}}pushAttribPlain(t,s){var i;let a={name:t,value:s};this.attribList.push(a),(i=this.attributeHandler)===null||i===void 0||i.call(this,a)}end(){var t,s;this.sawRoot||this.fail("document must contain a root element.");let{tags:i}=this;for(;i.length>0;){let n=i.pop();this.fail(`unclosed tag: ${n.name}`)}this.state!==Yt&&this.state!==T&&this.fail("unexpected end.");let{text:a}=this;return a.length!==0&&((t=this.textHandler)===null||t===void 0||t.call(this,a),this.text=""),this._closed=!0,(s=this.endHandler)===null||s===void 0||s.call(this),this._init(),this}resolve(t){var s,i;let a=this.topNS[t];if(a!==void 0)return a;let{tags:n}=this;for(let r=n.length-1;r>=0;r--)if(a=n[r].ns[t],a!==void 0)return a;return a=this.ns[t],a!==void 0?a:(i=(s=this.opt).resolvePrefix)===null||i===void 0?void 0:i.call(s,t)}qname(t){let s=t.indexOf(":");if(s===-1)return{prefix:"",local:t};let i=t.slice(s+1),a=t.slice(0,s);return(a===""||i===""||i.includes(":"))&&this.fail(`malformed name: ${t}.`),{prefix:a,local:i}}processAttribsNS(){var t;let{attribList:s}=this,i=this.tag;{let{prefix:r,local:o}=this.qname(i.name);i.prefix=r,i.local=o;let x=i.uri=(t=this.resolve(r))!==null&&t!==void 0?t:"";r!==""&&(r==="xmlns"&&this.fail('tags may not have "xmlns" as prefix.'),x===""&&(this.fail(`unbound namespace prefix: ${JSON.stringify(r)}.`),i.uri=r))}if(s.length===0)return;let{attributes:a}=i,n=new Set;for(let r of s){let{name:o,prefix:x,local:F}=r,u,g;x===""?(u=o==="xmlns"?U:"",g=o):(u=this.resolve(x),u===void 0&&(this.fail(`unbound namespace prefix: ${JSON.stringify(x)}.`),u=x),g=`{${u}}${F}`),n.has(g)&&this.fail(`duplicate attribute: ${g}.`),n.add(g),r.uri=u,a[o]=r}this.attribList=[]}processAttribsPlain(){let{attribList:t}=this,s=this.tag.attributes;for(let{name:i,value:a}of t)s[i]!==void 0&&this.fail(`duplicate attribute: ${i}.`),s[i]=a;this.attribList=[]}openTag(){var t;this.processAttribs();let{tags:s}=this,i=this.tag;i.isSelfClosing=!1,(t=this.openTagHandler)===null||t===void 0||t.call(this,i),s.push(i),this.state=T,this.name=""}openSelfClosingTag(){var t,s,i;this.processAttribs();let{tags:a}=this,n=this.tag;n.isSelfClosing=!0,(t=this.openTagHandler)===null||t===void 0||t.call(this,n),(s=this.closeTagHandler)===null||s===void 0||s.call(this,n),(this.tag=(i=a[a.length-1])!==null&&i!==void 0?i:null)===null&&(this.closedRoot=!0),this.state=T,this.name=""}closeTag(){let{tags:t,name:s}=this;if(this.state=T,this.name="",s===""){this.fail("weird empty close tag."),this.text+="</>";return}let i=this.closeTagHandler,a=t.length;for(;a-- >0;){let n=this.tag=t.pop();if(this.topNS=n.ns,i?.(n),n.name===s)break;this.fail("unexpected close tag.")}a===0?this.closedRoot=!0:a<0&&(this.fail(`unmatched closing tag: ${s}.`),this.text+=`</${s}>`)}parseEntity(t){if(t[0]!=="#"){let i=this.ENTITIES[t];return i!==void 0?i:(this.fail(this.isName(t)?"undefined entity.":"disallowed character in entity name."),`&${t};`)}let s=NaN;return t[1]==="x"&&/^#x[0-9a-f]+$/i.test(t)?s=parseInt(t.slice(2),16):/^#[0-9]+$/.test(t)&&(s=parseInt(t.slice(1),10)),this.isChar(s)?String.fromCodePoint(s):(this.fail("malformed character entity."),`&${t};`)}};Q.SaxesParser=vt});var _e=ve(pe()),X=(e,t={})=>postMessage({type:e,...t}),_=e=>{throw Error(e)},it,Ot,et,st,tt,$,E,ft,z,Fe,Pt,kt,Lt,j,K,yt,Ee,bs=["\u5F85\u590D\u6838","\u7EE7\u7EED\u89C2\u5BDF","\u672A\u89E6\u53D1"],ge=0;function Ht(e,t){performance.now()-ge>120&&(X("progress",{n:e,title:t}),ge=performance.now())}async function Rs(e){let t=it.stream().pipeThrough(new TextDecoderStream("utf-8",{fatal:!0})).getReader(),s=1,i=1,a=[],n="",r=!1,o=!1,x=!1,F=0,u;function g(){a.length>=512&&_("\u5217\u6570\u8D85\u8FC7 512\uFF0C\u8BF7\u7CBE\u7B80\u5B57\u6BB5"),a.push(n.trim()),n="",o=!1}try{for(;;){let{value:A,done:P}=await t.read();if(P)break;u||(u=A.split(/\r|\n/,1)[0].includes("	")?"	":","),F+=A.length,Ht(Math.min(98,F/it.size*100),"\u8BFB\u53D6 CSV");for(let h=0;h<A.length;h++){let c=A[h];if(!(x&&(x=!1,c===`
+`))){if(n.length>65536&&_("\u5355\u5143\u683C\u8FC7\u957F\uFF0C\u8BF7\u68C0\u67E5 CSV \u5F15\u53F7"),r){c==='"'?(r=!1,o=!0):(n+=c,c===`
+`&&s++);continue}if(c==='"'&&(o||!n))o&&(n+='"'),o=!1,r=!0;else if(c===u)g();else if(c==="\r"||c===`
+`){if(g(),e(a,i)===!1)return;x=c==="\r",i=++s,a=[]}else o?c!==" "&&_("\u7B2C "+s+" \u884C\u5F15\u53F7\u683C\u5F0F\u9519\u8BEF"):n+=c}}}r&&_("\u7B2C "+i+" \u884C\u5F15\u53F7\u672A\u95ED\u5408"),g(),e(a,i)}finally{t.cancel().catch(()=>{})}}async function ws(){let e=await it.arrayBuffer(),t=new Uint8Array(e),s=new DataView(e),i=h=>s.getUint16(h,!0),a=h=>s.getUint32(h,!0),n=new Map,r=t.length-22;for(;r>=0&&a(r)!==101010256;)r--;r<0&&_("\u65E0\u6CD5\u8BFB\u53D6 Excel\uFF0C\u8BF7\u53E6\u5B58\u4E3A CSV");let o=a(r+16);for(let h=0;h<i(r+10);h++){a(o)!==33639248&&_("\u5DE5\u4F5C\u7C3F\u683C\u5F0F\u4E0D\u652F\u6301");let c=new TextDecoder().decode(t.subarray(o+46,o+46+i(o+28))),b=a(o+42),k=b+30+i(b+26)+i(b+28);n.set(c,[i(o+10),t.subarray(k,k+a(o+20)),a(o+24)]),o+=46+i(o+28)+i(o+30)+i(o+32)}async function x(h,c,b=()=>{},k=()=>{}){n.has(h)||_("\u65E0\u6CD5\u8BFB\u53D6\u9996\u5F20\u5DE5\u4F5C\u8868\uFF0C\u8BF7\u53E6\u5B58\u4E3A CSV");let[D,L,w]=n.get(h),p=new Blob([L]).stream(),I=0;D===8?p=p.pipeThrough(new DecompressionStream("deflate-raw")):D&&_("\u8BF7\u4F7F\u7528\u666E\u901A\u672A\u52A0\u5BC6 .xlsx \u6587\u4EF6");let y=new _e.SaxesParser,at={};y.on("doctype",()=>_("\u4E0D\u652F\u6301\u6B64 XML \u683C\u5F0F")),y.on("opentag",v=>c(v.name.split(":").pop(),v.attributes)),y.on("text",k),y.on("closetag",v=>{if(b(v.name.split(":").pop())===!1)throw at});let Bt=new TextDecoder("utf-8",{fatal:!0});try{for await(let v of p)I+=v.length,I>256*1024**2&&_("\u5DE5\u4F5C\u8868\u89E3\u538B\u540E\u8D85\u8FC7 256 MB\uFF0C\u8BF7\u6539\u7528 CSV"),Ht(100*I/Math.max(1,w),"\u8BFB\u53D6 Excel"),y.write(Bt.decode(v,{stream:!0}));y.write(Bt.decode()).close(),I!==w&&_("Excel \u6570\u636E\u4E0D\u5B8C\u6574")}catch(v){if(v!==at)throw v}}let F,u,g=[],A="",P=!1;return await x("xl/workbook.xml",(h,c)=>{h==="sheet"&&!F&&(F=c["r:id"])}),await x("xl/_rels/workbook.xml.rels",(h,c)=>{h==="Relationship"&&c.Id===F&&(u=c.Target)}),u||_("\u627E\u4E0D\u5230\u9996\u5F20\u5DE5\u4F5C\u8868"),n.has("xl/sharedStrings.xml")&&await x("xl/sharedStrings.xml",h=>{h==="t"&&(P=!0)},h=>{h==="t"&&(P=!1),h==="si"&&(g.push(A),A="")},h=>{P&&(A+=h)}),async h=>{let c,b,k,D=0,L=!1,w=!1;await x(new URL(u,"https://local.invalid/xl/workbook.xml").pathname.slice(1),(p,I)=>{p==="row"&&(c=[],D=Number(I.r)||D+1),p==="c"&&(b=I.r?[...I.r.match(/^[A-Z]+/)[0]].reduce((y,at)=>y*26+at.charCodeAt(0)-64,0)-1:c.length,b>=512&&_("\u5DE5\u4F5C\u8868\u8D85\u8FC7 512 \u5217"),k=I.t,A="",w=!0),p==="f"&&w&&_("\u7B2C "+D+" \u884C\u542B\u516C\u5F0F\uFF0C\u8BF7\u590D\u5236\u5E76\u7C98\u8D34\u4E3A\u503C"),w&&(p==="v"||p==="t")&&(L=!0)},p=>{if((p==="t"||p==="v")&&(L=!1),p==="c"&&(w=!1,c[b]=String(k==="s"?g[+A]??"":A).trim()),p==="row")return h(c,D)},p=>{L&&(A+=p)})}}async function Ae(e){let t=!0;await(Ee||Rs)((s,i)=>{if(s.some(Boolean))return t?(t=!1,Ot=Array.from(s,a=>a||""),e(null,i)):e(s,i)}),t&&_("\u8868\u683C\u4E3A\u7A7A")}var dt;function It(e,t){return t&&(e=e.replace(/^[¥￥$€£]\s*/,s=>(dt.add(s.trim().replace("\uFFE5","\xA5")),""))),/^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(e)?+e.replaceAll(",",""):NaN}async function vs({mapping:e,agg:t}){st=[],tt=0,dt=new Set;let s=new Map,i=0,a=[],n=[],r=0;$=[],E=[],et=0;function o(x,F,u,g){tt++,st.length<1e4&&st.push([x,Ot[e[F]],String(u).slice(0,150),g])}await Ae((x,F)=>{if(!x)return;et++;let[u,g,A,P]=e.map(L=>x[L]??""),h=It(g,!0),c=It(A,!1),b=It(P,!0),k=tt;u||o(F,0,u,"\u8BF7\u586B\u5199\u5E7F\u544A\u7F16\u53F7");for(let[L,w,p]of[[1,h,g],[2,c,A],[3,b,P]])(!Number.isFinite(w)||w>1e15)&&o(F,L,p,"\u8BF7\u6838\u5B9E\u5E76\u586B\u5199\u975E\u8D1F\u6570\u5B57\uFF0C\u4E0D\u8981\u7559\u7A7A");if(tt!==k)return;r++;let D=s.get(u);D!==void 0?(i++,t||o(F,0,u,"\u4E0E\u7B2C "+n[D]+" \u884C\u91CD\u590D\uFF0C\u8BF7\u6838\u5BF9\u660E\u7EC6\u6216\u9009\u62E9\u6C47\u603B"),a.length<5&&a.push([u,n[D],F]),E[D].cost+=h,E[D].n+=c,E[D].rev+=b,E[D].times++):(s.set(u,$.length),n.push(F),$.push(u),E.push({id:u,cost:h,n:c,rev:b,times:1}))}),et||_("\u672A\u53D1\u73B0\u6570\u636E\u884C"),dt.size>1&&_("\u68C0\u6D4B\u5230\u591A\u79CD\u8D27\u5E01\u7B26\u53F7\uFF0C\u8BF7\u5148\u7EDF\u4E00\u5E01\u79CD"),X("checked",{totalErr:tt,issues:st.slice(0,12),rows:et,dup:i,examples:a,unit:[...dt].join(""),unique:$.length})}function Ms({c:e,r:t}){Fe=t,Pt=2*e,kt=[0,0,0],Lt=[0,0,0];let s=0;K=new Uint8Array(E.length),j=new Float64Array(E.length),z=new Uint32Array(E.length);for(let i=0;i<E.length;i++){let{cost:a,n,rev:r}=E[i],o=a<Pt?1:!n||r<a*t-Number.EPSILON*Math.max(r,a*t)*4?0:2;K[i]=o,kt[o]++,Lt[o]+=a,s+=r,z[i]=i,o||(j[i]=Math.max(0,a-r/t))}Ht(90,"\u6392\u5217\u590D\u6838\u987A\u5E8F"),z.sort((i,a)=>K[i]-K[a]||j[a]-j[i]||(E[i].rev/E[i].cost||0)-(E[a].rev/E[a].cost||0)||($[i]<$[a]?-1:1)),X("stats",{counts:kt,part:Lt,sales:s,rows:et}),yt=null}function De(e){let t=E[e],s=K[e];return{...t,s,score:s?null:j[e],msg:s===1?"\u82B1\u8D39\u672A\u8FBE\u95E8\u69DB":s===2?"\u672A\u89E6\u53D1\u89C4\u5219":t.n?"ROAS \u4F4E\u4E8E\u76EE\u6807":"\u96F6\u8F6C\u5316 \xB7 \u6838\u5BF9\u56DE\u4F20"}}function Ce(e,t){let s=[],i="";for(let a of e)i+=a.map(n=>{let r=String(n??"");return'"'+(/^\s*[=+\-@]/.test(r)?"'":"")+r.replaceAll('"','""')+'"'}).join(",")+`\r
+`,i.length>262144&&(s.push(i),i="");X("download",{name:t,blob:new Blob(["\uFEFF",...s,i],{type:"text/csv;charset=utf-8"})})}function*ks(){yield["campaign_id","spend","conversions","revenue","ROAS","CPA","\u6392\u5E8F\u5206","\u72B6\u6001","\u590D\u6838\u63D0\u793A","\u5408\u5E76\u884C\u6570","\u76EE\u6807CPA","\u76EE\u6807ROAS"];for(let e of ft){let{id:t,cost:s,n:i,rev:a,s:n,score:r,msg:o,times:x}=De(e);yield[t,s,i,a,s?a/s:"",i?s/i:"",r,bs[n],o,x,Pt/2,Fe]}}onmessage=async({data:e})=>{try{if(e.type==="open"){it=e.file,Ee=/\.xlsx$/i.test(it.name)?await ws():null;let t=[];await Ae(s=>{if(s&&(t.push(s),t.length===5))return!1}),X("preview",{heads:Ot,sample:t})}else if(e.type==="validate")await vs(e);else if(e.type==="errors")Ce([["\u539F\u8868\u884C\u53F7","\u5B57\u6BB5","\u539F\u503C","\u5EFA\u8BAE"],...st],"errors.csv");else if(e.type==="rank")Ms(e);else if(e.type==="page"){let{tab:t,q:s,page:i}=e,a=t+"|"+s;yt!==a&&(ft=t===3&&!s?z:z.filter(n=>(t===3||K[n]===t)&&(!s||$[n].toLowerCase().includes(s))),yt=a),X("page",{list:Array.from(ft.slice(i*10,i*10+10),De),len:ft.length,max:j[z[0]],page:i})}else e.type==="export"&&Ce(ks(),"review.csv")}catch(t){X("error",{message:t.message})}};})();
+/*! Bundled license information:
+
+xmlchars/xml/1.0/ed5.js:
+  (**
+   * Character classes and associated utilities for the 5th edition of XML 1.0.
+   *
+   * @author Louis-Dominique Dubeau
+   * @license MIT
+   * @copyright Louis-Dominique Dubeau
+   *)
+
+xmlchars/xml/1.1/ed2.js:
+  (**
+   * Character classes and associated utilities for the 2nd edition of XML 1.1.
+   *
+   * @author Louis-Dominique Dubeau
+   * @license MIT
+   * @copyright Louis-Dominique Dubeau
+   *)
+
+xmlchars/xmlns/1.0/ed3.js:
+  (**
+   * Character class utilities for XML NS 1.0 edition 3.
+   *
+   * @author Louis-Dominique Dubeau
+   * @license MIT
+   * @copyright Louis-Dominique Dubeau
+   *)
+*/
+</script>
+<script>const $=s=>document.getElementById(s),num=v=>v==null?'—':v.toLocaleString('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2}),pct=(a,b)=>b?(100*a/b).toFixed(2)+'%':'—';
+const demo="campaign_id,spend,conversions,revenue\nA,100,10,350\nB,2000,5,600\nC,5,0,0\nD,500,20,1400\nE,8000,40,4800\nF,30,1,45\nG,3000,0,0\nH,10000,500,42000\n",multi='日期,广告系列ID,费用,转化次数,转化价值\n2026-01-01,X01,100,2,200\n2026-01-02,X01,150,3,400\n2026-01-03,X01,200,5,500\n2026-01-03,X02,900,0,0';
+const labels=['待复核','继续观察','未触发','全部'],colors=['#e37139','#e6b343','#119482'],fields=['广告编号','花费','转化次数','收入'],aliases=['campaign_id 广告编号 广告系列id 活动编号 广告id campaignid','spend 花费 费用 广告花费 消耗 cost amountspent','conversions 转化次数 转化 购买次数 orders','revenue 收入 广告收入 转化价值 销售额 conversionvalue'];
+function el(p,t,text,cls){let a=document.createElement(t);p.append(a);if(text!=null)a.textContent=text;if(cls)a.className=cls;return a}
+function save(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function tip(a,s){a.dataset.tip=s;a.tabIndex=0;return a}
+const bubble=$('tip');let wait;
+function hide(){clearTimeout(wait);bubble.hidden=true}
+function show(e){let a=e.target.closest('[data-tip]');hide();if(!a)return;
+ wait=setTimeout(()=>{bubble.textContent=a.dataset.tip;bubble.hidden=false;let b=a.getBoundingClientRect();bubble.style.left=Math.max(6,Math.min(b.left,innerWidth-bubble.offsetWidth-8))+'px';bubble.style.top=Math.max(4,b.bottom+8+bubble.offsetHeight>innerHeight?b.top-bubble.offsetHeight-6:b.bottom+6)+'px'},e.type==='pointerover'?550:0)}
+for(let t of ['pointerover','focusin','click'])document.addEventListener(t,show);
+for(let t of ['pointerout','focusout','scroll'])document.addEventListener(t,hide,true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+function col(j){return (j>=26?col(Math.floor(j/26)-1):'')+String.fromCharCode(65+j%26)}
+function table(box,head,rows){box.replaceChildren();let t=el(box,'table'),tr=el(t,'tr');head.forEach(h=>el(tr,'th',h));rows.forEach(r=>{let row=el(t,'tr');head.forEach((_,i)=>{let v=String(r[i]??'');el(row,'td',v.slice(0,95)).title=v})})}
+const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));
+let worker,temp,heads,mapping,source,meta,summary,c=50,r=2,tab=0,pg=0,pages=0,auto=false,timer,searchTimer;
+const key='ad14prefs',modal=$('imp'),post=(w,type,opts={})=>w.postMessage({type,...opts});
+function abort(){temp?.terminate();temp=null;modal.close();$('drop').className=''}
+$('cancel').onclick=abort;modal.oncancel=abort;
+function openFile(file,isDemo=false){
+ if(!file)return;document.querySelectorAll('#imp select').forEach(s=>s.disabled=false);
+ if(!/\.(xlsx|csv)$/i.test(file.name)||file.size>(/\.xlsx$/i.test(file.name)?40:200)*1024**2){$('notice').textContent='请使用 200 MB 以内的 CSV 或 40 MB 以内的 XLSX。保留上次结果。';return}
+ if(modal.open)abort();auto=isDemo;source=file.name;$('notice').textContent='';$('config').hidden=true;$('report').replaceChildren();$('title').textContent='检查导入格式';$('filename').textContent=source;$('status').textContent='读取表头…';$('prog').hidden=false;$('prog').removeAttribute('value');
+ if(!auto)modal.showModal();
+ const w=temp=new Worker(url);
+ function error(msg){document.querySelectorAll('#imp select').forEach(s=>s.disabled=false);if(auto){$('notice').textContent=msg;abort();return}
+ $('status').textContent=msg+'。未替换原数据。';$('prog').hidden=true;$('check').disabled=false}
+ w.onerror=e=>error(e.message||'无法读取，请换用标准 CSV');
+ w.onmessage=({data:x})=>{
+ if(w!==temp)return;
+ if(x.type==='error')error(x.message);
+ if(x.type==='progress'){$('prog').value=Math.min(.99,x.n/100);$('status').textContent=x.title+' · '+Math.min(99,Math.floor(x.n))+'%'}
+ if(x.type==='preview'){
+ heads=x.heads;if(auto){mapping=[0,1,2,3];post(w,'validate',{mapping,agg:false});return}
+ $('prog').hidden=true;$('status').textContent='';$('config').hidden=false;$('agg').value='no';$('check').disabled=false;
+ const header=heads.map((v,i)=>col(i)+' · '+(v||'无表头'));table($('sample'),header,x.sample);
+ let pref;try{pref=JSON.parse(localStorage.getItem(key))}catch{}
+ const saved=pref&&JSON.stringify(pref.heads)===JSON.stringify(heads)?pref.mapping:null;
+ $('remember').checked=!!saved;$('maps').replaceChildren();
+ fields.forEach((name,k)=>{let label=el($('maps'),'label',name),s=el(label,'select');s.id='map'+k;s.add(new Option('请选择列',''));header.forEach((v,i)=>s.add(new Option(v,i)));let hits=heads.flatMap((v,i)=>aliases[k].split(' ').includes(v.toLowerCase().replace(/\s/g,''))?[i]:[]);
+ s.value=saved?saved[k]:hits.length===1?hits[0]:'';s.onchange=invalidate})
+ }
+ if(x.type==='checked')checked(x);
+ if(x.type==='download')save(x.name,x.blob)
+ };
+ post(w,'open',{file})
+}
+function invalidate(){$('report').replaceChildren();$('status').textContent='请检查当前选择';$('check').disabled=false}
+$('agg').onchange=invalidate;
+$('forget').onclick=()=>{try{localStorage.removeItem(key);$('remember').checked=false;$('status').textContent='已清除本机保存的映射'}catch{$('status').textContent='此浏览器不允许本地存储'}};
+$('check').onclick=()=>{
+ invalidate();mapping=fields.map((_,k)=>$('map'+k).value);
+ if(mapping.includes('')){
+ const missing=fields.filter((_,i)=>!mapping[i]).join('、');
+ $('status').textContent='尚未指定「'+missing+'」对应的列。'+(!mapping[3]?'请检查收入、转化价值或 revenue，缺失时先补齐原表。':'请手动匹配或查看格式示例。');return}
+ if(new Set(mapping).size!==4){$('status').textContent='请为四项指标分别选择不同的列';return}
+ mapping=mapping.map(Number);$('check').disabled=true;$('prog').hidden=false;$('prog').removeAttribute('value');$('status').textContent='检查记录…';
+ document.querySelectorAll('#imp select').forEach(s=>s.disabled=true);
+ post(temp,'validate',{mapping,agg:$('agg').value==='yes'})
+};
+function checked(x){
+ if(!auto){document.querySelectorAll('#imp select').forEach(s=>s.disabled=false);$('prog').hidden=true;$('check').disabled=false}
+ const box=$('report');box.replaceChildren();
+ if(x.totalErr){
+ $('status').textContent='发现 '+x.totalErr+' 处错误。下表最多预览 12 处，下载最多 10,000 处。';
+ table(el(box,'div',null,'scroll'),['原表行号','字段','原值','修正建议'],x.issues);
+ el(box,'button','下载错误报告').onclick=()=>post(temp,'errors');modal.scrollTop=modal.scrollHeight;return}
+ function apply(){
+ if(!auto&&$('remember').checked){try{localStorage.setItem(key,JSON.stringify({heads,mapping}))}catch{$('notice').textContent='导入成功，浏览器未允许保存映射。'}}
+ meta={src:source,cols:mapping.map(i=>col(i)+' 列 '+heads[i]),n:x.unique,rows:x.rows};
+ worker?.terminate();worker=temp;temp=null;modal.close();
+ worker.onmessage=receive;worker.onerror=()=>{$('notice').textContent='计算中断，请减少文件大小后重试';$('busy').textContent=''};
+ $('source').textContent=source+'　·　'+x.rows.toLocaleString()+' 行 → '+x.unique.toLocaleString()+' 个活动';tab=0;search.value='';rank()
+ }
+ if(auto){apply();return}
+ $('status').textContent='检查通过 · '+x.rows+' 行 → '+x.unique+' 个广告编号'+(x.unit?' · 金额符号 '+x.unit:'');
+ let label=el(box,'label',null,'row'),check=el(label,'input');check.type='checkbox';
+ label.append(x.dup?'确认以下重复编号对应不重叠的明细，允许合计 '+x.dup+' 条额外记录。已排除重复导出、跨账户同号及币种混用。':'确认收入列、币种和归因口径一致');
+ if(x.dup){el(box,'p','相同的行也会相加，不自动去重。请核对以下编号。','bad');table(el(box,'div',null,'scroll'),['编号','首次行号','重复行号'],x.examples)}
+ let go=el(box,'button',x.dup?'确认汇总并分析':'确认导入','primary');go.id='apply';go.disabled=true;check.onchange=()=>go.disabled=!check.checked;go.onclick=apply;modal.scrollTop=modal.scrollHeight
+}
+const guideKey='ad15-hide-guide';
+let pending=null,fromImport=false,skip=false;
+try{skip=localStorage.getItem(guideKey)==='yes'}catch{}
+function guide(mode,f=null){
+ hide();pending=f;fromImport=mode;
+ $('skip').checked=skip;
+ $('continue').textContent=mode?(f?'继续检查文件':'选择文件'):'保存并返回';
+ $('guideTitle').textContent=mode?'导入前，先核对这四列':'导入示例';
+ $('guideSub').textContent=f?'已保留 '+f.name+'，继续后无需重新选择。':'支持自定义列名。每一列都可在下一步手动匹配。';
+ $('help').showModal();$('help').scrollTop=0
+}
+$('help').oncancel=()=>pending=null;
+$('continue').onclick=()=>{
+ skip=$('skip').checked;
+ try{localStorage.setItem(guideKey,skip?'yes':'no')}catch{$('notice').textContent='当前浏览器只在本次打开期间保留引导偏好。'}
+ $('help').close();const f=pending;pending=null;
+ if(fromImport){if(f)openFile(f);else $('file').click()}
+};
+$('pick').onclick=()=>skip?$('file').click():guide(true);
+$('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};
+window.ondragover=e=>{e.preventDefault();$('drop').className='over'};window.ondragleave=()=>$('drop').className='';
+window.ondrop=e=>{e.preventDefault();$('drop').className='';const f=e.dataTransfer.files[0];if(!f||document.querySelector('dialog[open]'))return;if(skip)openFile(f);else guide(true,f)};
+$('example').onclick=$('inside').onclick=()=>guide(false);
+$('sampleTemplate').onclick=()=>$('template').click();
+const groups=['基础数据','效果指标','复核规则','目标参数','统计口径'];
+const meaning=[
+[0,'按文本匹配编号，保留前导零','文本','跨账户同号需先拆分文件。'],
+[0,'同一编号下的花费求和','原表货币','请先统一币种，工具不换汇。'],
+[0,'同一编号下的转化次数求和','次','转化的含义取决于原表设置，可能包含归因分摊。'],
+[0,'同一编号下的归因收入求和','原表货币','请确认转化价值是否对应实际收入。'],
+[1,'收入 ÷ 花费','倍','每投入一个货币单位带来的归因收入。未扣除商品成本等费用。','4,800 ÷ 8,000 = 0.60'],
+[1,'花费 ÷ 转化次数','原表货币 / 次','每次转化平均花费。没有转化时显示「—」。','8,000 ÷ 40 = 200'],
+[2,'max(0, 花费 − 收入 ÷ 目标 ROAS)','同花费','仅对待复核活动计算，分数越高越优先。不能据此推断实际亏损。','目标为 2 时，8,000 − 4,800 ÷ 2 = 5,600'],
+[2,'先看花费门槛，再看转化和 ROAS','分类','低于门槛时继续观察。达到门槛后，零转化或 ROAS 低于目标时待复核。未触发不代表盈利。'],
+[3,'手动设置，当前为 '+c,'原表货币 / 次','用于设定最低花费门槛。'],
+[3,'手动设置，当前为 '+r,'倍','用作回报比较和排序的基准。'],
+[3,'目标 CPA × 2','原表货币','刚好达到门槛时参与复核判断。'],
+[4,'当前状态活动数 ÷ 全部活动数','百分比','按汇总后的唯一编号计算，不受清单筛选影响。'],
+[4,'当前状态花费 ÷ 全部活动花费','百分比','总花费为零时显示「—」。'],
+[4,'总收入 ÷ 总花费','倍','按全部活动合计后计算，不能直接平均各行的 ROAS。'],
+[4,'加总待复核活动的花费','原表货币','改变目标值后会重新筛选。']
+];
+function fact(parent,name,value){let a=el(parent,'div',null,'fact');el(a,'small',name);el(a,'b',value)}
+function dictionary(index=4){
+ if(!meta)return;hide();
+ const entries=defs().concat([['整体 ROAS',meta.cols[3]+' / '+meta.cols[1]],['待复核花费',meta.cols[1]+'、复核规则']]);
+ $('origin').textContent=meta.src+' · 当前字段映射';
+ function display(i){
+ let box=$('entry');box.replaceChildren();
+ let [group,formula,unit,note,sample]=meaning[i], [name,src]=entries[i];
+ if(i===8||i===9)formula='手动设置，当前为 '+(i===8?c:r);
+ if(i===10)sample=c+' × 2 = '+num(c*2);
+ el(box,'small',groups[group]);el(box,'h2',name);el(box,'p',formula,'good');
+ fact(box,'数据来源',src);fact(box,'单位',unit);if(sample)fact(box,'计算示例',sample);
+ el(box,'h3','如何理解');el(box,'p',note);
+ if(i===4||i===13)el(box,'p','花费为零时显示「—」。','muted');
+ for(const btn of $('items').querySelectorAll('button'))btn.className=+btn.dataset.index===i?'active':'';
+ }
+ function list(){
+ let box=$('items'),q=$('find').value.trim().toLowerCase(),first;
+ box.replaceChildren();
+ groups.forEach((g,j)=>{
+ let added=false;
+ entries.forEach(([name,src],i)=>{
+ if(meaning[i][0]!==j||!(name+' '+src+' '+meaning[i].join(' ')+' '+g).toLowerCase().includes(q))return;
+ if(!added){el(box,'small',g);added=true}
+ let btn=el(box,'button',name);btn.dataset.index=i;btn.onclick=()=>display(i);first??=i;
+ })
+ });
+ if(first==null)$('entry').textContent='没有匹配的指标，请换个关键词。';else display(q?first:index)
+ }
+ $('find').value='';$('find').oninput=list;list();$('gloss').showModal();$('gloss').scrollTop=0;
+ let item=$('items').querySelector('.active');if(item)item.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+$('dict').onclick=$('localDict').onclick=()=>dictionary();
+function detail(a,work){
+ hide();let box=$('info');box.replaceChildren();$('adTitle').textContent='广告 '+a.id;
+ el(box,'p',labels[a.s]+' · '+a.msg,a.s===0?'bad':'good');
+ el(box,'small',meta.src+' · 汇总 '+a.times+' 行');
+ el(box,'h3','基础数据');['花费','转化次数','收入'].forEach((n,i)=>fact(box,n,work[i+1]));
+ el(box,'h3','指标计算');fact(box,'ROAS',a.cost?work[4]:'花费为 0，无法计算');fact(box,'CPA',a.n?work[5]:'转化次数为 0，无法计算');
+ el(box,'h3','判定依据');
+ let reason=a.s===1?'花费低于门槛 '+num(2*c)+'，本次只观察。':'花费已达到门槛 '+num(2*c)+'。'+(!a.n?'转化为 0，请核对回传。':'')+(a.rev<a.cost*r-Number.EPSILON*Math.max(a.rev,a.cost*r)*4?'ROAS 低于目标 '+r+'。':'ROAS 已达到目标 '+r+'。');
+ el(box,'p',reason,'hint');fact(box,'排序分',work[6]);el(box,'p','排序分用于安排复核顺序，金额沿用原表币种。计算使用原始精度，展示值已四舍五入。','muted');
+ $('detail').showModal();$('detail').scrollTop=0
+}
+$('records').onscroll=()=>$('heading').scrollLeft=$('records').scrollLeft;
+$('heading').onscroll=()=>$('records').scrollLeft=$('heading').scrollLeft;
+
+$('template').onclick=()=>save('queue.csv',new Blob(['\ufeff',demo]));
+$('multi').onclick=()=>save('daily.csv',new Blob(['\ufeff',multi]));
+function defs(){
+ let [id,cost,n,rev]=meta.cols;
+ return [['广告编号',id,'原表编号，按文本匹配'],['花费',cost,'金额，汇总时逐行相加'],['转化次数',n,'次，按原表定义加总'],['收入',rev,'归因收入，原表货币，按编号加总'],['ROAS',rev+' / '+cost,'收入 ÷ 花费，单位为倍'],['CPA',cost+' / '+n,'花费 ÷ 转化次数，货币单位 / 次'],['排序分',cost+'、'+rev+'、目标 ROAS','仅待复核活动计算。取 0 与（花费 − 收入 ÷ 目标 ROAS）中的较大值，单位同花费'],['复核提示','规则与目标参数','先排除低于门槛的活动，剩余活动中零转化或回报低于目标则待复核'],['目标 CPA','手动输入','每次转化可接受的花费，单位同原表货币 / 次'],['目标 ROAS','手动输入','期望收入与花费的比值，单位为倍'],['最低花费门槛','目标 CPA','目标 CPA × 2，单位同花费'],['数量占比',id,'该状态广告编号数 ÷ 全部编号数，百分比'],['花费占比',cost,'该状态总花费 ÷ 全部花费，百分比']]
+}
+const buttons=labels.map((l,i)=>{let b=el($('tabs'),'button',l);b.onclick=()=>choose(i);return b}),search=el($('tabs'),'input');search.placeholder='搜索广告编号';
+function choose(i){tab=i;search.value='';page(0)}
+function page(n){
+ if(!worker)return;pg=n;$('out').disabled=true;buttons.forEach((b,i)=>b.className=i===tab?'active':'');
+ post(worker,'page',{q:search.value.trim().toLowerCase(),tab,page:n})
+}
+function rank(){
+ clearTimeout(timer);clearTimeout(searchTimer);$('panel').hidden=true;c=+$('cpa').value;r=+$('roas').value;
+ if(!(c>0&&r>0&&isFinite(2*c)&&r>=1e-9&&r<=1e12)){$('gate').textContent='—';$('busy').textContent='请填写正数目标，ROAS 范围 0.000000001 至 10¹²';return}
+ $('gate').textContent=num(2*c);$('busy').textContent='正在计算…';if(worker)post(worker,'rank',{c,r})
+}
+function defaults(){$('cpa').value=50;$('roas').value=2}
+$('reset').onclick=()=>{defaults();rank()};
+$('demo').onclick=()=>{defaults();openFile(new File([demo],'演示数据.csv'),true)};
+$('roas').oninput=$('cpa').oninput=()=>{clearTimeout(timer);timer=setTimeout(rank,240)};
+search.oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>page(0),160)};
+$('prev').onclick=()=>page(Math.max(pg-1,0));$('next').onclick=()=>page(Math.min(pages-1,pg+1));$('jump').onchange=()=>page(Math.max(0,Math.min(pages-1,Math.floor(+$('jump').value)-1)));
+$('out').onclick=()=>{$('out').disabled=true;$('busy').textContent='正在生成全部筛选结果…';post(worker,'export')};
+function explain(i){return defs()[i].join('\n')}
+function chart(vals,money){
+ let total=vals.reduce((a,b)=>a+b,0),block=el($('charts'),'section'),h=el(block,'h3',money?'花费占比':'广告数量占比');tip(h,explain(money?12:11));
+ const wrap=el(block,'div',null,'graph'),ring=el(wrap,'div',null,'ring'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 120 120');ring.append(svg);
+ let offset=0,legend=el(wrap,'div',null,'legend');
+ vals.forEach((v,i)=>{
+ let share=total?100*v/total:0,s=money?num(v):v.toLocaleString(),p=pct(v,total);
+ if(share||!total&&i===0){
+ let circle=document.createElementNS(svg.namespaceURI,'circle');
+ for(let [k,z] of Object.entries({cx:60,cy:60,r:51,fill:'none',stroke:total?colors[i]:'#e8eeee','stroke-width':15,pathLength:100,'stroke-dasharray':(total?share:100)+' 100','stroke-dashoffset':-offset}))circle.setAttribute(k,z);
+ if(total){circle.dataset.t=i;circle.onclick=()=>choose(i);tip(circle,labels[i]+' · '+s+' / '+(money?num(total):total)+' = '+p)}
+ svg.append(circle);offset+=share}
+ let b=el(legend,'button'),name=el(b,'span');el(name,'i',null,'dot').style.background=colors[i];name.append(labels[i]);el(b,'span',s);el(b,'strong',p);b.onclick=()=>choose(i)
+ });
+ let center=el(ring,'div',null,'center');el(center,'b',pct(vals[0],total));el(center,'small','待复核')
+}
+function stats(x){
+ summary=x;let sum=x.part.reduce((a,b)=>a+b,0);
+ $('charts').replaceChildren();$('kpis').replaceChildren();$('head').replaceChildren();
+ [['总花费',num(sum),explain(1)],['总收入',num(x.sales),explain(3)],['整体 ROAS',sum?num(x.sales/sum):'—',explain(4)+'\n'+num(x.sales)+' ÷ '+num(sum)],['待复核花费',num(x.part[0]),explain(1)+'\n只合计待复核活动']].forEach(([k,v,t])=>{let a=el($('kpis'),'section');tip(el(a,'small',k),t);tip(el(a,'b',v),t)});
+ chart(x.counts,false);chart(x.part,true);
+ defs().slice(0,8).forEach(([k],i)=>{
+ const th=el($('head'),'th');tip(el(th,'span',k+(i===6?' ↓':'')),explain(i));
+ const btn=el(th,'button','?');btn.setAttribute('aria-label','查看'+k+'口径');btn.onclick=()=>dictionary(i)
+ });el($('head'),'th','操作');
+ ['ct','rt','gt'].forEach((id,i)=>tip($(id),explain(8+i)));
+ buttons.forEach((b,i)=>b.textContent=labels[i]+' '+(x.counts[i]??meta.n).toLocaleString());
+ page(0)
+}
+function draw(x){
+ $('panel').hidden=false;$('busy').textContent='';$('body').replaceChildren();
+ for(let a of x.list){
+ let row=el($('body'),'tr'),cost=num(a.cost),rev=num(a.rev),n=String(+a.n.toFixed(6)),ratio=a.cost?num(a.rev/a.cost):'—',cpa=a.n?num(a.cost/a.n):'—';
+ let vals=[a.id,cost,n,rev,ratio,cpa,num(a.score),a.msg],work=['共 '+a.times+' 行',cost,n+' 次',rev,a.cost?rev+' ÷ '+cost+' = '+ratio+' 倍':'花费为 0',a.n?cost+' ÷ '+n+' = '+cpa:'转化为 0',a.s?'未进入复核队列':'max(0, '+cost+' − '+rev+' ÷ '+r+') = '+num(a.score),labels[a.s]+' · 门槛 '+num(2*c)+' · 目标 ROAS '+r];
+ vals.forEach((v,i)=>{let cell=el(row,'td');if(i===6&&!a.s)el(el(cell,'i'),'em').style.width=100*a.score/(x.max||1)+'%';if(i===7)el(cell,'i',null,'dot').style.background=colors[a.s];cell.append(v)})
+ let action=el(el(row,'td'),'button','查看详情');action.setAttribute('aria-label',a.id+' 查看详情');action.onclick=()=>detail(a,work)
+ }
+ if(!x.len)el(el($('body'),'tr'),'td','当前筛选下没有活动').colSpan=9;
+ pg=x.page;pages=Math.max(1,Math.ceil(x.len/10));$('jump').value=pg+1;$('jump').max=pages;$('prev').disabled=!pg;$('next').disabled=pg+1>=pages;$('out').disabled=!x.len;$('num').textContent='· '+labels[tab];$('count').textContent='共 '+x.len.toLocaleString()+' 条 · 第 '+(pg+1)+' / '+pages.toLocaleString()+' 页'
+}
+function receive({data:x}){
+ if(x.type==='stats')stats(x);
+ if(x.type==='page')draw(x);
+ if(x.type==='error'){$('notice').textContent=x.message;$('busy').textContent=''}
+ if(x.type==='download'){save(x.name,x.blob);$('out').disabled=false;$('busy').textContent=''}
+}
+$('demo').click()</script>
+<!--saxes · ISC
+Copyright (c) Louis-Dominique Dubeau and contributors to saxes
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+Copyright Louis-Dominique Dubeau and contributors to xmlchars
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+--></html>
